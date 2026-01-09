@@ -1,0 +1,106 @@
+body {
+    background-color: #f0f0f0;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.game-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    text-align: center;
+    width: 350px;
+}
+
+#image-container {
+    width: 250px;
+    height: 250px;
+    margin: 20px auto;
+    background: #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* EL TRUCO DEL PIXELADO */
+#pokemon-img {
+    width: 100%;
+    height: 100%;
+    /* image-rendering mantiene los bordes afilados al escalar */
+    image-rendering: pixelated; 
+    transition: all 0.3s ease;
+}
+
+/* Diferentes niveles de pixelado (menor tamaño = más pixelado) */
+.pixel-level-5 { filter: blur(20px); width: 10%; height: 10%; } /* Muy oculto */
+.pixel-level-4 { filter: blur(12px); width: 25%; height: 25%; }
+.pixel-level-3 { filter: blur(6px); width: 50%; height: 50%; }
+.pixel-level-2 { filter: blur(3px); width: 75%; height: 75%; }
+.pixel-level-1 { filter: blur(0px); width: 100%; height: 100%; } /* Casi claro */
+
+input {
+    padding: 10px;
+    width: 80%;
+    margin-bottom: 10px;
+}
+
+button {
+    padding: 10px 20px;
+    background-color: #ff0000;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+/* ... (mismo CSS que antes) ... */
+
+#image-container {
+    width: 280px;
+    height: 280px;
+    margin: 20px auto;
+    background: radial-gradient(circle, #ffffff 0%, #dcdcdc 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%; /* Queda más tipo Pokéball */
+    border: 4px solid #333;
+    overflow: hidden;
+}
+
+#pokemon-img.hidden {
+    display: none;
+}
+
+/* Niveles de pixelado mejorados */
+.pixel-level-5 { filter: blur(25px) brightness(0); width: 100%; } /* Silueta negra total */
+.pixel-level-4 { filter: blur(15px); width: 100%; }
+.pixel-level-3 { filter: blur(8px); width: 100%; }
+.pixel-level-2 { filter: blur(4px); width: 100%; }
+.pixel-level-1 { filter: blur(0px); width: 100%; }
+
+.button-group {
+    margin-top: 15px;
+    min-height: 40px;
+}
+
+button {
+    padding: 10px 25px;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#guess-btn { background-color: #3b4cca; color: white; border: none; }
+#guess-btn:hover { background-color: #2a3a8a; }
+
+#reset-btn { background-color: #ff0000; color: white; border: none; }
+#reset-btn:hover { background-color: #cc0000; }
